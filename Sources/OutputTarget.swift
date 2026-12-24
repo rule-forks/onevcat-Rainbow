@@ -54,7 +54,7 @@ public enum OutputTarget {
         #else
         // Check if we are in any term env and the output is a tty.
         let termType = getEnvValue("TERM")
-            if let t = termType, t.lowercased() != "dumb", unsafe isatty(fileno(stdout)) != 0 {
+        if let t = termType, t.lowercased() != "dumb" && isatty(fileno(stdout)) != 0 {
             return .console
         }
         
