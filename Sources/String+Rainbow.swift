@@ -97,7 +97,7 @@ extension String {
     /// Applies a series of modes to the string.
     /// - Parameter codes: Component mode code to apply to the string.
     /// - Returns: A string with specified modes applied.
-    public func applyingCodes(_ codes: ModeCode...) -> String {
+    public func applyingCodes(_ codes: any ModeCode...) -> String {
         
         guard Rainbow.enabled else {
             return self
@@ -424,7 +424,7 @@ extension String {
     /// Apply color, background color, and styles in a single operation (available in v4.2.0+)
     /// This is more efficient than chaining individual calls
     public func applyingAll(color: ColorType? = nil, backgroundColor: BackgroundColorType? = nil, styles: [Style] = []) -> String {
-        var codes: [ModeCode] = []
+        var codes: [any ModeCode] = []
         if let color = color {
             codes.append(color)
         }
@@ -436,7 +436,7 @@ extension String {
     }
     
     /// Internal helper method to apply an array of codes
-    private func applyingCodesArray(_ codes: [ModeCode]) -> String {
+    private func applyingCodesArray(_ codes: [any ModeCode]) -> String {
         guard Rainbow.enabled else {
             return self
         }
