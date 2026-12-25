@@ -59,12 +59,20 @@ let package = Package(
             path: "Tests/RainbowTests",
             swiftSettings: [.swiftLanguageMode(.v5)]
         ),
+        // The original's sources at 4.2.2 with `package` for `public`, so that they add nothing to this package's API.
+        .testTarget(
+            name: "Original",
+            path: "Tests/Original",
+            swiftSettings: [.swiftLanguageMode(.v5)]
+        ),
         .testTarget(
             name: "Rainbow Adapter Tests",
             dependencies: [
-                .target(name: "Rainbow")
+                .target(name: "Original"),
+                .target(name: "Rainbow"),
             ],
-            path: "Tests/Adapter"
+            path: "Tests/Adapter",
+            swiftSettings: [.enableUpcomingFeature("MemberImportVisibility")]
         ),
     ],
     swiftLanguageModes: [.v6]

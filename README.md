@@ -6,7 +6,7 @@ A fork of `onevcat/Rainbow`. Not affiliated with `onevcat`.
 
 The API of Wei Wang's [Rainbow](https://github.com/onevcat/Rainbow) 4.2.2, over rule.codes: text colours, background colours and styles for the output of a command line program.
 
-Code that is written against the original builds against this package when its manifest changes the lines below. The module is still `Rainbow`. The original's own tests are here unchanged, and all but one pass; the one is named below.
+Code that is written against the original builds against this package when its manifest changes the lines below. The module is still `Rainbow`. The original's own tests are here unchanged, and all but one pass; the one is named below. A test of this fork's own gives the original's sources and this package the same 4,000 random inputs from a stated seed, and compares what comes out.
 
 | The original's name | What gives it here |
 |---|---|
