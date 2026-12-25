@@ -6,7 +6,7 @@ A fork of `onevcat/Rainbow`. Not affiliated with `onevcat`.
 
 The API of Wei Wang's [Rainbow](https://github.com/onevcat/Rainbow) 4.2.2, over rule.codes: text colours, background colours and styles for the output of a command line program.
 
-Code that is written against the original builds against this package when its manifest changes the lines below. The module is still `Rainbow`. The original's own tests are here unchanged, and all but one pass; the one is named below. A test of this fork's own gives the original's sources and this package the same 4,000 random inputs from a stated seed, and compares what comes out.
+Code that is written against the original builds against this package when its manifest changes the lines below. The module is still `Rainbow`. The original's own tests are here unchanged, and all but one pass; the one is named below. A test of this fork's own, `Tests/Same Input`, gives the original 4.2.2 and this package the same inputs from a stated seed (`rule codes fork input`), and compares what comes out.
 
 | The original's name | What gives it here |
 |---|---|
@@ -51,6 +51,10 @@ No rule.codes package depends on this one.
 ## What differs from Rainbow 4.2.2
 
 - test `RainbowTests.RainbowTests.testExtractModesNotMatch`: the original takes every control sequence for a style and drops what follows it, up to the next letter m, and it drops an escape character that starts no sequence. So a line that erases itself or holds a link loses text when it is styled again. ECMA-48 says where a control sequence ends, and this package follows it: a sequence that sets no style stays in the text, and so does an unfinished one. It also reads the 8-bit form of a sequence, and an empty parameter as 0, as that standard does.
+- input `a control sequence that sets no style`: the original reads every escape sequence as a style and drops text up to the next letter m, or drops an escape character that starts none; ECMA-48 says where each control sequence ends, and this package keeps what sets no style.
+- input `an empty parameter`: ECMA-48 (5.4.2) reads an empty parameter as its default, which is 0 for a style; the original drops every parameter from there on.
+- input `the 8-bit introducer`: ECMA-48 gives the control sequence introducer as one code point too, U+009B; the original takes it for text.
+- input `a combining mark after a control sequence`: the final byte m ends a control sequence in ECMA-48; the original compares whole characters, so a combining mark after the m hides the end of the sequence and it drops the text that follows.
 
 ## License
 
