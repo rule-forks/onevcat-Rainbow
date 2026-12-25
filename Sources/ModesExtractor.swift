@@ -37,7 +37,6 @@ extension ConsoleEntryParser {
     func parse() -> Rainbow.Entry {
         var segments = [Rainbow.Segment]()
         ECMA.`48`.SGR.Selection.forEach(in: text) { parameters, piece in
-            // Only a sequence at the end of the text has nothing after it; the original gives no segment for it.
             if piece.isEmpty, piece.startIndex == text.endIndex { return }
             let codes = codes(parameters)
             if piece.isEmpty, codes.isEmpty { return }
@@ -49,7 +48,6 @@ extension ConsoleEntryParser {
         return Rainbow.Entry(segments: segments)
     }
 
-    /// The codes of the parameters as written, up to the first that is no code; an empty one is 0.
     func codes(_ parameters: Substring?) -> [UInt8] {
         guard let parameters, !parameters.isEmpty else { return [] }
         var codes = [UInt8]()

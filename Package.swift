@@ -62,7 +62,7 @@ let package = Package(
         .testTarget(
             name: "Rainbow Adapter Tests",
             dependencies: [
-                .target(name: "Rainbow"),
+                .target(name: "Rainbow")
             ],
             path: "Tests/Adapter",
             swiftSettings: [.enableUpcomingFeature("MemberImportVisibility")]
