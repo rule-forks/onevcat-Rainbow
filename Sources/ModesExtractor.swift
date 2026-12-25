@@ -24,72 +24,38 @@
 //  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 //  THE SOFTWARE.
 
-// Parse a console string to `Entry`
-class ConsoleEntryParser {
+internal import ECMA
+internal import ECMA_48
+
+struct ConsoleEntryParser {
 
     let text: String
-    var iter: String.Iterator?
+}
 
-    init(text: String) {
-        self.text = text
-    }
+extension ConsoleEntryParser {
 
-    // Not thread safe.
     func parse() -> Rainbow.Entry {
-
-        func appendSegment(text: String, codes: [UInt8]) {
-            let modes = ConsoleCodesParser().parse(modeCodes: codes)
-            segments.append(.init(text: text, color: modes.color, backgroundColor: modes.backgroundColor, styles: modes.styles))
-            tempCodes = []
-        }
-
-        iter = text.makeIterator()
-
         var segments = [Rainbow.Segment]()
-        var tempCodes = [UInt8]()
-        var startingNewSegment = false
-
-        while let c = iter!.next() {
-            if startingNewSegment, c == ControlCode.OPEN_BRACKET {
-                tempCodes = parseCodes()
-                startingNewSegment = false
-            } else if c == ControlCode.ESC {
-                if !tempCodes.isEmpty {
-                    appendSegment(text: "", codes: tempCodes)
-                }
-                startingNewSegment = true
-            } else {
-                let text = parseText(firstCharacter: c)
-                appendSegment(text: text, codes: tempCodes)
-                startingNewSegment = true
-            }
+        var selections = ECMA.`48`.SGR.Selection.reading(text)
+        if selections.last?.text.isEmpty == true { selections.removeLast() }
+        for selection in selections {
+            let codes = codes(selection.parameters)
+            if selection.text.isEmpty, codes.isEmpty { continue }
+            let modes = ConsoleCodesParser().parse(modeCodes: codes)
+            segments.append(
+                .init(text: selection.text, color: modes.color, backgroundColor: modes.backgroundColor, styles: modes.styles)
+            )
         }
-
         return Rainbow.Entry(segments: segments)
     }
 
-    func parseCodes() -> [UInt8] {
+    func codes(_ parameters: [String]) -> [UInt8] {
+        if parameters == [""] { return [] }
         var codes = [UInt8]()
-        var current: String = ""
-        while let c = iter!.next(), c != "m" {
-            if c == ";", let code = UInt8(current) {
-                codes.append(code)
-                current = ""
-            } else {
-                current.append(c)
-            }
-        }
-        if let code = UInt8(current) {
+        for parameter in parameters {
+            guard let code = parameter.isEmpty ? 0 : UInt8(parameter) else { break }
             codes.append(code)
         }
         return codes
-    }
-
-    func parseText(firstCharacter: Character) -> String {
-        var text = String(firstCharacter)
-        while let c = iter!.next(), c != ControlCode.ESC {
-            text.append(c)
-        }
-        return text
     }
 }

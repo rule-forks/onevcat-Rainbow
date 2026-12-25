@@ -6,13 +6,6 @@
 //  Copyright © 2021 OneV's Den. All rights reserved.
 //
 
-import Foundation
-
-public enum HexColorTarget {
-    case bit8Approximated
-    case bit24
-}
-
 struct ColorApproximation {
 
     let rgb: RGB
@@ -45,24 +38,36 @@ struct ColorApproximation {
         switch hex.count {
         case 3:
             self.init(hex3: hexNumber)
+
         case 6:
             self.init(hex6: hexNumber)
+
         default:
             return nil
         }
     }
 
     init?(color: UInt32) {
-        guard (0x000000 ... 0xFFFFFF) ~= color else {
+        guard (0x000000...0xFFFFFF) ~= color else {
             return nil
         }
         self.init(hex6: color)
     }
+}
+
+extension UInt32 {
+    fileprivate func duplicate4bits() -> UInt32 {
+        return (self << 4) + self
+    }
+}
+
+extension ColorApproximation {
 
     func convert(to target: HexColorTarget) -> ColorType {
         switch target {
         case .bit8Approximated:
             return .bit8(convert8BitApproximation())
+
         case .bit24:
             return .bit24(rgb)
         }
@@ -72,6 +77,7 @@ struct ColorApproximation {
         switch target {
         case .bit8Approximated:
             return .bit8(convert8BitApproximation())
+
         case .bit24:
             return .bit24(rgb)
         }
@@ -86,11 +92,3 @@ struct ColorApproximation {
         return UInt8(16 + 36 * normalized.0 + 6 * normalized.1 + normalized.2)
     }
 }
-
-private extension UInt32 {
-    func duplicate4bits() -> UInt32 {
-        return (self << 4) + self
-    }
-}
-
-

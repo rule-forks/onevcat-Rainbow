@@ -24,41 +24,25 @@
 //  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 //  THE SOFTWARE.
 
-import Foundation
+internal import Terminal
 
-private func getEnvValue(_ key: String) -> String? {
-    return ProcessInfo.processInfo.environment[key]
-}
+#if os(Windows)
+    internal import Microsoft_Windows_32_Kernel_Terminal
+#else
+    internal import ISO_9945_Kernel_Terminal
+#endif
 
-
-///
-/**
-Output target of Rainbow.
-
-- Unknown: Unknown target.
-- Console: A valid console is detected connected.
-*/
 public enum OutputTarget {
     case unknown
     case console
-    
-    /// Detected output target by current environment.
-    static var current: OutputTarget = {
-        #if os(Windows)
-        // Windows terminals support ANSI escape codes in modern versions (Windows 10+)
-        // Use _isatty to check if stdout is connected to a terminal
-        if _isatty(_fileno(stdout)) != 0 {
-            return .console
-        }
-        return .unknown
-        #else
-        // Check if we are in any term env and the output is a tty.
-        let termType = getEnvValue("TERM")
-        if let t = termType, t.lowercased() != "dumb" && isatty(fileno(stdout)) != 0 {
-            return .console
-        }
-        
-        return .unknown
+}
+
+extension OutputTarget {
+
+    static var current: OutputTarget {
+        #if !os(Windows)
+            guard let term = Rainbow.variable("TERM"), term.lowercased() != "dumb" else { return .unknown }
         #endif
-    }()
+        return Terminal.Stream.stdout.interactive() ? .console : .unknown
+    }
 }
