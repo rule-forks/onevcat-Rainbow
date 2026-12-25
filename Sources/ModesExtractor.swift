@@ -36,26 +36,36 @@ extension ConsoleEntryParser {
 
     func parse() -> Rainbow.Entry {
         var segments = [Rainbow.Segment]()
-        var selections = ECMA.`48`.SGR.Selection.reading(text)
-        if selections.last?.text.isEmpty == true { selections.removeLast() }
-        for selection in selections {
-            let codes = codes(selection.parameters)
-            if selection.text.isEmpty, codes.isEmpty { continue }
+        ECMA.`48`.SGR.Selection.forEach(in: text) { parameters, piece in
+            // Only a sequence at the end of the text has nothing after it; the original gives no segment for it.
+            if piece.isEmpty, piece.startIndex == text.endIndex { return }
+            let codes = codes(parameters)
+            if piece.isEmpty, codes.isEmpty { return }
             let modes = ConsoleCodesParser().parse(modeCodes: codes)
             segments.append(
-                .init(text: selection.text, color: modes.color, backgroundColor: modes.backgroundColor, styles: modes.styles)
+                .init(text: String(piece), color: modes.color, backgroundColor: modes.backgroundColor, styles: modes.styles)
             )
         }
         return Rainbow.Entry(segments: segments)
     }
 
-    func codes(_ parameters: [String]) -> [UInt8] {
-        if parameters == [""] { return [] }
+    /// The codes of the parameters as written, up to the first that is no code; an empty one is 0.
+    func codes(_ parameters: Substring?) -> [UInt8] {
+        guard let parameters, !parameters.isEmpty else { return [] }
         var codes = [UInt8]()
-        for parameter in parameters {
-            guard let code = parameter.isEmpty ? 0 : UInt8(parameter) else { break }
-            codes.append(code)
+        var code: UInt8 = 0
+        for byte in parameters.utf8 {
+            if byte == UInt8(ascii: ";") {
+                codes.append(code)
+                code = 0
+                continue
+            }
+            let (shifted, tooLarge) = code.multipliedReportingOverflow(by: 10)
+            let (next, stillTooLarge) = shifted.addingReportingOverflow(byte &- UInt8(ascii: "0"))
+            guard byte <= UInt8(ascii: "9"), !tooLarge, !stillTooLarge else { return codes }
+            code = next
         }
+        codes.append(code)
         return codes
     }
 }
