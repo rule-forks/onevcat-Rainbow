@@ -20,7 +20,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/iec-publications", branch: "main"),
         .package(url: "https://github.com/rule-codes/iec-61966-2", branch: "main"),
         .package(url: "https://github.com/rule-codes/iec-61966-2-1", branch: "main"),
-        .package(url: "https://github.com/rule-codes/iso", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iso-publications", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-9899", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-9945", branch: "main", traits: ["Terminal"]),
         .package(url: "https://github.com/rule-codes/microsoft-windows-32", branch: "main", traits: ["Terminal"]),
@@ -35,7 +35,7 @@ let package = Package(
                 .product(name: "IEC", package: "iec-publications"),
                 .product(name: "IEC 61966-2", package: "iec-61966-2"),
                 .product(name: "IEC 61966-2-1", package: "iec-61966-2-1"),
-                .product(name: "ISO", package: "iso"),
+                .product(name: "ISO", package: "iso-publications"),
                 .product(name: "ISO 9899", package: "iso-9899"),
                 .product(
                     name: "ISO 9945 Kernel Terminal",
