@@ -15,7 +15,7 @@ let package = Package(
         .library(name: "Rainbow", targets: ["Rainbow"])
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/ecma", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ecma-publications", branch: "main"),
         .package(url: "https://github.com/rule-codes/ecma-48", branch: "main"),
         .package(url: "https://github.com/rule-codes/iec", branch: "main"),
         .package(url: "https://github.com/rule-codes/iec-61966-2", branch: "main"),
@@ -30,7 +30,7 @@ let package = Package(
         .target(
             name: "Rainbow",
             dependencies: [
-                .product(name: "ECMA", package: "ecma"),
+                .product(name: "ECMA", package: "ecma-publications"),
                 .product(name: "ECMA 48", package: "ecma-48"),
                 .product(name: "IEC", package: "iec"),
                 .product(name: "IEC 61966-2", package: "iec-61966-2"),
