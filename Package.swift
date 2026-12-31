@@ -17,7 +17,7 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/rule-codes/ecma-publications", branch: "main"),
         .package(url: "https://github.com/rule-codes/ecma-48", branch: "main"),
-        .package(url: "https://github.com/rule-codes/iec", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iec-publications", branch: "main"),
         .package(url: "https://github.com/rule-codes/iec-61966-2", branch: "main"),
         .package(url: "https://github.com/rule-codes/iec-61966-2-1", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso", branch: "main"),
@@ -32,7 +32,7 @@ let package = Package(
             dependencies: [
                 .product(name: "ECMA", package: "ecma-publications"),
                 .product(name: "ECMA 48", package: "ecma-48"),
-                .product(name: "IEC", package: "iec"),
+                .product(name: "IEC", package: "iec-publications"),
                 .product(name: "IEC 61966-2", package: "iec-61966-2"),
                 .product(name: "IEC 61966-2-1", package: "iec-61966-2-1"),
                 .product(name: "ISO", package: "iso"),
